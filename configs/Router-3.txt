@@ -1,0 +1,30 @@
+Current configuration : 1842 bytes
+version 15.0
+service timestamps debug datetime msec
+service timestamps log datetime msec
+hostname Router-3
+!
+interface Gi0/0
+ no shutdown
+ ip address 172.16.40.230 255.255.255.252
+!
+interface Gi0/1
+ no shutdown
+ ip address 172.16.40.193 255.255.255.224
+!
+interface Gi0/2
+ no shutdown
+!
+interface Se0/0/0
+ no shutdown
+!
+interface Se0/0/1
+ no shutdown
+!
+interface Console
+ no shutdown
+ switchport mode access
+ip route 172.16.40.0 255.255.255.128 172.16.40.229
+ip route 172.16.40.128 255.255.255.192 172.16.40.229
+ip route 172.16.40.224 255.255.255.252 172.16.40.229
+end
